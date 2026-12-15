@@ -1,0 +1,31 @@
+"region_1","region_2","factor","correlation"
+"North America","Europe","Mkt-RF",0.803763816267628
+"North America","Europe","SMB",0.308996178417425
+"North America","Europe","HML",0.607362555537031
+"North America","Europe","RMW",0.20021662854253
+"North America","Europe","CMA",0.555559991963203
+"North America","Japan","Mkt-RF",0.421546678228721
+"North America","Japan","SMB",0.0824104973853516
+"North America","Japan","HML",0.434407295406454
+"North America","Japan","RMW",-0.00860276695476568
+"North America","Japan","CMA",0.21476788507966
+"North America","Asia Pacific ex Japan","Mkt-RF",0.729707663354801
+"North America","Asia Pacific ex Japan","SMB",0.250197579236796
+"North America","Asia Pacific ex Japan","HML",0.194932921610924
+"North America","Asia Pacific ex Japan","RMW",0.19109560078482
+"North America","Asia Pacific ex Japan","CMA",0.319634258117322
+"Europe","Japan","Mkt-RF",0.508079768135425
+"Europe","Japan","SMB",0.325268108474431
+"Europe","Japan","HML",0.375260243561394
+"Europe","Japan","RMW",0.109332098622336
+"Europe","Japan","CMA",0.368125002422214
+"Europe","Asia Pacific ex Japan","Mkt-RF",0.751541826047386
+"Europe","Asia Pacific ex Japan","SMB",0.478779708264699
+"Europe","Asia Pacific ex Japan","HML",0.185412634833518
+"Europe","Asia Pacific ex Japan","RMW",0.0947193922696653
+"Europe","Asia Pacific ex Japan","CMA",0.305520338061585
+"Japan","Asia Pacific ex Japan","Mkt-RF",0.470519578930515
+"Japan","Asia Pacific ex Japan","SMB",0.146097181822261
+"Japan","Asia Pacific ex Japan","HML",0.0975314325678324
+"Japan","Asia Pacific ex Japan","RMW",0.075383558227606
+"Japan","Asia Pacific ex Japan","CMA",0.214125044395085

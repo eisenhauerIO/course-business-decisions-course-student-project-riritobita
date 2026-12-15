@@ -1,0 +1,25 @@
+Region,Sort,Portfolios,Positive alphas,Negative alphas,Median alpha (bp/month)
+Asia Pacific ex Japan,Size-B/M,25.0,15.0,10.0,2.712223673883959
+Asia Pacific ex Japan,Size-B/M-Inv,32.0,19.0,13.0,14.593664755863763
+Asia Pacific ex Japan,Size-B/M-OP,32.0,17.0,15.0,13.636363846733417
+Asia Pacific ex Japan,Size-Inv,25.0,17.0,8.0,9.715244436882537
+Asia Pacific ex Japan,Size-OP,25.0,20.0,5.0,9.914083878127892
+Asia Pacific ex Japan,Size-OP-Inv,32.0,20.0,12.0,2.7938377273586097
+Europe,Size-B/M,25.0,1.0,24.0,-19.47609849171183
+Europe,Size-B/M-Inv,32.0,2.0,30.0,-15.210685283581746
+Europe,Size-B/M-OP,32.0,4.0,28.0,-15.203216187579264
+Europe,Size-Inv,25.0,0.0,25.0,-16.935069900278577
+Europe,Size-OP,25.0,6.0,19.0,-14.639057593335082
+Europe,Size-OP-Inv,32.0,7.0,25.0,-15.682875048092015
+Japan,Size-B/M,25.0,0.0,25.0,-62.731695338004215
+Japan,Size-B/M-Inv,32.0,0.0,32.0,-58.74653208164617
+Japan,Size-B/M-OP,32.0,0.0,32.0,-58.361997726332426
+Japan,Size-Inv,25.0,0.0,25.0,-66.04690503711487
+Japan,Size-OP,25.0,0.0,25.0,-66.56576106017408
+Japan,Size-OP-Inv,32.0,0.0,32.0,-64.14046785574592
+North America,Size-B/M,25.0,25.0,0.0,46.51673480862429
+North America,Size-B/M-Inv,32.0,32.0,0.0,36.709978676354226
+North America,Size-B/M-OP,32.0,31.0,1.0,39.15846044717698
+North America,Size-Inv,25.0,25.0,0.0,47.199025176547885
+North America,Size-OP,25.0,25.0,0.0,42.409688828080625
+North America,Size-OP-Inv,32.0,32.0,0.0,43.595764637395526

@@ -1,0 +1,37 @@
+"portfolio_sorts","period","model","months","portfolios","mean_abs_alpha_bp","grs_f","grs_p"
+"Size–book-to-market","Original sample","Three-factor subset",306,25,10.4883620175128,1.11894855069868,0.319992454790586
+"Size–book-to-market","Original sample","Four factors (+ RMW)",306,25,9.83349550717197,1.12387580084327,0.314575103054786
+"Size–book-to-market","Original sample","Five factors (+ CMA)",306,25,10.0476536696339,1.12096884711485,0.317824236423544
+"Size–book-to-market","Post-2015 extension","Three-factor subset",130,25,9.86479033738732,0.653579671698744,0.888595786353838
+"Size–book-to-market","Post-2015 extension","Four factors (+ RMW)",130,25,9.98696934320036,0.666763202139673,0.877119734577789
+"Size–book-to-market","Post-2015 extension","Five factors (+ CMA)",130,25,9.38392352554457,0.643904402910013,0.896240371526334
+"Size–profitability","Original sample","Three-factor subset",306,25,11.6560359035863,1.29967895127992,0.15862500066245
+"Size–profitability","Original sample","Four factors (+ RMW)",306,25,9.1837340644766,1.10019855715526,0.34130121129015
+"Size–profitability","Original sample","Five factors (+ CMA)",306,25,9.54201066888203,1.17917257442988,0.257412895453799
+"Size–profitability","Post-2015 extension","Three-factor subset",130,25,11.1322775010747,1.14419139611073,0.310506683961223
+"Size–profitability","Post-2015 extension","Four factors (+ RMW)",130,25,10.5021043706481,1.25049298372363,0.216680088828428
+"Size–profitability","Post-2015 extension","Five factors (+ CMA)",130,25,10.6978268723368,1.24887972766331,0.218248135561219
+"Size–investment","Original sample","Three-factor subset",306,25,9.90984948483236,0.881701071829837,0.631273687484249
+"Size–investment","Original sample","Four factors (+ RMW)",306,25,8.80159200246948,0.979455075668558,0.495019701319116
+"Size–investment","Original sample","Five factors (+ CMA)",306,25,8.86829610731209,0.985894896263237,0.486255677944751
+"Size–investment","Post-2015 extension","Three-factor subset",130,25,8.64683321600908,0.730718173057772,0.814259543903321
+"Size–investment","Post-2015 extension","Four factors (+ RMW)",130,25,8.98328677327769,0.749857900001017,0.792941417420767
+"Size–investment","Post-2015 extension","Five factors (+ CMA)",130,25,7.95371452922792,0.7332977119007,0.811170046216961
+"Size–book-to-market–profitability","Original sample","Three-factor subset",306,32,14.2011057159649,0.994034377407177,0.481221127105913
+"Size–book-to-market–profitability","Original sample","Four factors (+ RMW)",306,32,10.1633899316869,0.841222273380514,0.714938238432204
+"Size–book-to-market–profitability","Original sample","Five factors (+ CMA)",306,32,10.3779174313011,0.860349910431079,0.686713168268294
+"Size–book-to-market–profitability","Post-2015 extension","Three-factor subset",130,32,18.9094816291411,1.37492090542469,0.120564481981412
+"Size–book-to-market–profitability","Post-2015 extension","Four factors (+ RMW)",130,32,19.2470600862754,1.35219841160811,0.133495463700577
+"Size–book-to-market–profitability","Post-2015 extension","Five factors (+ CMA)",130,32,18.7476425640774,1.32684888622677,0.149149821425373
+"Size–book-to-market–investment","Original sample","Three-factor subset",306,32,9.27060201613817,0.665221197240098,0.917474922450654
+"Size–book-to-market–investment","Original sample","Four factors (+ RMW)",306,32,7.2107370558959,0.768512942244173,0.813206056402226
+"Size–book-to-market–investment","Original sample","Five factors (+ CMA)",306,32,7.75879920092259,0.79349113283423,0.781318205550104
+"Size–book-to-market–investment","Post-2015 extension","Three-factor subset",130,32,15.8521094795184,1.33857584741508,0.14106800625307
+"Size–book-to-market–investment","Post-2015 extension","Four factors (+ RMW)",130,32,16.0865776925474,1.31609686129771,0.15557714832657
+"Size–book-to-market–investment","Post-2015 extension","Five factors (+ CMA)",130,32,14.2596761305659,1.28996577195712,0.17379758323907
+"Size–profitability–investment","Original sample","Three-factor subset",306,32,10.2778701976751,0.777479888884796,0.802060184035272
+"Size–profitability–investment","Original sample","Four factors (+ RMW)",306,32,7.9873658091817,0.707210487453464,0.880819007813036
+"Size–profitability–investment","Original sample","Five factors (+ CMA)",306,32,8.35730706968912,0.709517463258619,0.878540082742782
+"Size–profitability–investment","Post-2015 extension","Three-factor subset",130,32,15.1902923643854,1.26436827084269,0.191876069321882
+"Size–profitability–investment","Post-2015 extension","Four factors (+ RMW)",130,32,14.9492926742526,1.28521961050062,0.176751554790807
+"Size–profitability–investment","Post-2015 extension","Five factors (+ CMA)",130,32,14.3375304397517,1.27329368484723,0.185962606870523

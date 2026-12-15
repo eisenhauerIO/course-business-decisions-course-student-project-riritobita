@@ -1,0 +1,296 @@
+---
+title: "Global or Local? Testing Factor Models Across Regions"
+subtitle: "A Replication of Fama and French (2017) with a Post-2015 Extension for Japan"
+author:
+  - name: "Lily Tobita"
+    affiliations: "University of Washington"
+engine: knitr
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+
+*ECON 481 Final Project | Autumn 2026*
+
+```{r}
+#| label: setup-tables
+#| include: false
+
+show_csv <- function(file, caption, subset_rows = identity) {
+  if (!file.exists(file)) {
+    cat("\n\n**Table unavailable:** `", file, "`\n\n", sep = "")
+    return(invisible(NULL))
+  }
+
+  tab <- subset_rows(read.csv(file, check.names = FALSE))
+  if (!nrow(tab)) {
+    cat("\n\n**No matching rows** in `", file, "`.\n\n", sep = "")
+    return(invisible(NULL))
+  }
+
+  cat("\n\n<details><summary>", caption, "</summary>\n",
+      "<div style='overflow-x: auto;'>\n", sep = "")
+  print(knitr::kable(tab, format = "html", digits = 4, caption = caption))
+  cat("\n</div>\n</details>\n\n")
+}
+```
+
+## Abstract
+
+Can global factors account for regional differences in average stock returns? I revisit this question using Fama and French’s (2017) international tests of the five-factor model and monthly returns from the Kenneth R. French Data Library. From July 1990 to December 2015, the global model produces a median pricing error of +42.35 basis points per month in North America and −62.66 in Japan. With Japanese factors, adding profitability and investment to the three-factor benchmark yields modest reductions in mean absolute pricing errors. These reductions recur in a separate sample from January 2016 to October 2026. For portfolios sorted on size and profitability, adding profitability alone produces the smallest average error in both periods. The Japanese results therefore depend on both the geographic scope of the factors and the characteristics used to form the portfolios.
+
+## 1. Introduction
+
+An investor evaluating a Japanese equity portfolio could benchmark its returns against Japanese stocks or against a broad developed-market index. The choice matters if the two benchmarks imply different average returns for the same portfolio. Even a model that closely tracks month-to-month movements can systematically overestimate what a portfolio earns. In international asset pricing, this distinction raises an empirical question: how much of the difference in average returns across regions can a common set of factors explain?
+
+I replicate Fama and French’s (2017) *International Tests of a Five-Factor Asset Pricing Model* using publicly available portfolio and factor returns. The study gives me two comparisons. I first ask whether developed-market factors account for average returns on regional factors and portfolios. I then compare the performance of the original three-factor model with specifications that include profitability and investment, using factors constructed within each region.
+
+Japan provides a particularly informative comparison. All 171 Japanese portfolios have negative estimated intercepts under the global model. For the Japanese size–book-to-market portfolios, the joint test fails to reject zero pricing errors under the regional three-factor model. I investigate whether adding factors meaningfully reduces local pricing errors and whether the result persists after 2015. The later sample also lets me assess the incremental contribution of investment once profitability is included.
+
+## 2. Economic motivation
+
+Fama and French motivate the profitability and investment factors with a dividend discount model. Conditional on price and expected investment, higher expected profitability implies a higher expected return. Conditional on price and expected profitability, an increase in expected investment reduces the earnings available for distribution and implies a lower expected return. The authors use operating profitability and asset growth to sort firms on characteristics related to these predictions.
+
+The geographic comparison follows from the model’s prediction for average returns. If one set of global factors prices portfolios in all four regions, differences in global factor exposures should account for the differences in their expected returns. A systematic intercept in one region gives a way to assess where that prediction breaks down. This is a test of an empirical pricing restriction. A finding that the restriction fails leaves open both incomplete market integration and misspecification of the global model.
+
+## 3. Data and portfolio construction
+
+I used monthly return files from the Kenneth R. French Data Library for North America, Europe, Japan and Asia Pacific excluding Japan. The replication covers July 1990 through December 2015, or 306 months for a complete series. I took the Developed five-factor series as the global benchmark and used the library’s regional factor files for the local tests. The public files provide portfolio returns directly, so the analysis begins after the underlying security-level sorts have been formed.
+
+I matched portfolio and factor returns by calendar month, then subtracted the risk-free rate from the portfolio returns. Each region contributes 171 test portfolios across six sorts. The size–book-to-market, size–profitability and size–investment sorts contain 25 portfolios each. A further 96 portfolios come from three 2 × 4 × 4 sorts that combine size with two of the other characteristics.
+
+Two series in the Asia Pacific size–book-to-market–profitability sort contain missing monthly returns. For the individual global regressions, I used each portfolio’s available observations. This yielded 294 months in two regressions and 306 in the other 682. For the joint tests, I used observations available for every portfolio in the relevant set, since the residual covariance matrix requires returns observed in the same months.
+
+## 4. Empirical strategy
+
+I estimated the following time-series specification for portfolio $i$ in month $t$.
+
+$$
+R_{it}-R_{ft} = \alpha_i + b_i(MKT-RF)_t + s_i SMB_t
++ h_i HML_t + r_i RMW_t + c_i CMA_t + \varepsilon_{it}.
+$$
+
+The three-factor specification includes the excess market return, SMB and HML. SMB is the small-minus-big return spread, and HML is the high-minus-low book-to-market spread. The four-factor specification in Table 4 adds RMW, which measures the return spread between firms with robust and weak operating profitability. The five-factor specification further adds CMA, the spread between firms with conservative and aggressive investment.
+
+The intercept $\alpha_i$ measures the average excess return left unexplained by the estimated factor exposures. Positive estimates indicate returns above the model’s prediction and negative estimates indicate returns below it. Adjusted $R^2$ measures fit over time, so a regression can have a high adjusted $R^2$ and still leave a sizeable pricing error. I used the Gibbons–Ross–Shanken (GRS) test to assess whether a set of intercepts was jointly zero.
+
+I applied this regression framework to two kinds of spanning tests. In the global test, the dependent variables are the five factors from each of the four regions, and the regressors are the five Developed factors. In the within-region tests in Table 3, I regressed each regional factor on the other four factors from that region. The former asks whether global exposures explain average regional factor returns. The latter asks whether the omitted factor has an average return unexplained by the remaining local factors.
+
+The GRS statistic accounts for the sampling variation of the estimated intercepts and the covariance of residuals across portfolios. I also use mean absolute alpha to compare pricing errors in basis points per month. The two measures can give different assessments because the GRS test weighs the errors by their joint precision. 
+
+## 5. Replication results
+
+### 5.1 Global factor spanning
+
+The global factors fail to span the 20 regional factors. The GRS statistic is 3.615, with a p-value of 7.10 × 10⁻⁷. The North American market factor has an intercept of +42.16 bp per month ($t=3.99$), compared with −55.89 bp for Japan ($t=-2.15$). The North American estimate is within one basis point of the published 43 bp ($t=4.10$). The number of intercepts with absolute t-statistics above two and above three also matches the paper.
+
+| Section 3 result | Published | Replication |
+|---|---:|---:|
+| North America market alpha (bp/month) | 43 | 42.16 |
+| North America market alpha t-statistic | 4.10 | 3.99 |
+| Intercepts with absolute t-statistic above 2 | 7 | 7 |
+| Intercepts with absolute t-statistic above 3 | 5 | 5 |
+| Joint GRS p-value | Rounds to 0.00000 | 0.000000710 |
+
+### 5.2 Global factors and regional portfolios
+
+The factor regressions leave open whether the same pattern extends to portfolios formed on firm characteristics. To examine this directly, I estimated the Developed five-factor model in Python for each of the 171 portfolios in each region and compared the distributions of the estimated intercepts.
+
+| Region | Portfolios | Positive alphas | Negative alphas | Median alpha (bp/month) |
+|---|---:|---:|---:|---:|
+| Asia Pacific ex Japan | 171 | 108 | 63 | +7.83 |
+| Europe | 171 | 20 | 151 | −16.17 |
+| Japan | 171 | 0 | 171 | −62.66 |
+| North America | 171 | 170 | 1 | +42.35 |
+
+The North America–Japan difference extends beyond the market factors. In North America, 170 of 171 estimated alphas are positive. In Japan, all 171 are negative, with a median of −62.66 bp per month. Europe also has mostly negative estimates, though its median is closer to zero. The sign counts measure how widespread the pattern is across the portfolios examined. Because the sorts can hold the same stocks, the counts should be interpreted descriptively.
+
+```{r}
+#| echo: false
+read_french <- function(file) {   # reads the first monthly block
+  if (!file.exists(file)) stop("Missing input CSV: ", file)
+  x <- readLines(file)
+  ok <- grepl("^\\s*[0-9]{6}\\s*,", x)
+  start <- which(ok)[1]
+  end <- start
+  while (end < length(x) && ok[end + 1]) end <- end + 1
+  d <- read.csv(text = x[c(start - 1, start:end)])
+  names(d)[1] <- "date"
+  d[d <= -99] <- NA
+  d[d$date >= 199007 & d$date <= 201512, ]
+}
+
+f <- read_french("data/Developed_5_Factors.csv")
+maa <- function(file) {
+  p <- read_french(file)
+  stopifnot(nrow(p) == 306, all(p$date == f$date))
+  y <- as.matrix(p[, -1]) - f$RF
+  fit <- lm(y ~ Mkt.RF + SMB + HML + RMW + CMA, data = f)
+  100 * mean(abs(coef(fit)["(Intercept)", ]))  # bp per month
+}
+
+knitr::kable(data.frame(
+  Sort = c("Size–B/M", "Size–profitability", "Size–investment"),
+  `Developed factors` = round(sapply(c(
+    "data/Japan_25_Portfolios_ME_BE-ME.csv",
+    "data/Japan_25_Portfolios_ME_OP.csv",
+    "data/Japan_25_Portfolios_ME_INV.csv"
+  ), maa), 2),
+  `Japanese factors` = c(10.05, 9.54, 8.87),
+  check.names = FALSE
+),
+row.names = FALSE,
+caption = "Mean absolute alpha for Japanese portfolios, July 1990–December 2015 (bp/month)."
+)
+```
+
+### 5.3 Descriptive evidence on regional returns (Tables 1 and 2)
+
+Table 1 provides context for the differences in global pricing errors. Panel A summarizes the full regional factors, Panel B reports characteristic spreads separately for small and big stocks, and Panel C reports cross-region correlations. In the published sample, the market excess return averages 0.01% per month in Japan and 0.62% in North America. How much of that difference appears in the regression intercept depends on the estimated exposures to all five global factors and their sample means.
+
+I checked the public factor inputs by comparing the downloaded series with spreads reconstructed from the public 2 × 3 portfolio files. The maximum monthly discrepancy is at most 2 bp for HML and CMA in all four regions. For RMW it ranges from 8 bp in Europe to 34 bp in Japan, although the mean signed gap is below 0.18 bp in magnitude in every region. The gap shows that closely related public inputs can produce different monthly values. Its contribution to discrepancies with the original paper is undetermined.
+
+Table 2 reports average excess returns for the portfolios used as dependent variables. Fama and French document a clearer value pattern than profitability or investment pattern in Japan. In the other regions, the profitability and investment spreads are more pronounced among small stocks. The portfolio regressions in Tables 5–10 assess how much of that variation remains after accounting for factor exposures.
+
+```{r}
+#| label: descriptive-tables
+#| echo: false
+#| results: asis
+
+show_csv("table_1a_regional_factor_statistics.csv", "Table 1A. Regional factor statistics")
+show_csv("table_1b_factor_components.csv", "Table 1B. Factor returns by size group")
+show_csv("table_1c_cross_region_correlations.csv", "Table 1C. Cross-region factor correlations")
+show_csv("table_2_portfolio_mean_returns.csv", "Table 2. Mean portfolio excess returns")
+```
+
+### 5.4 Regional factor spanning (Table 3)
+
+The within-Japan spanning results illustrate the distinction between explaining a factor and pricing an equity portfolio. The HML intercept is 33.68 bp per month, compared with 30 bp in the published table. The RMW intercept is 19.38 bp, compared with 18 bp. Both estimates exceed two standard errors in absolute value in the replication, consistent with the published results.
+
+| Omitted Japanese factor | Published alpha (bp/month) | Replication alpha (bp/month) | Published t | Replication t |
+|---|---:|---:|---:|---:|
+| HML | 30 | 33.68 | 2.29 | 2.56 |
+| RMW | 18 | 19.38 | 2.09 | 2.19 |
+
+These estimates indicate that the remaining local factors leave some of the average Japanese HML and RMW returns unexplained. The implications for portfolio pricing also depend on how much the test portfolios differ in their exposures to the omitted factor. I assess that question using the model comparisons in Table 4.
+
+### 5.5 Regional model comparisons (Table 4)
+
+For the 25 Japanese size–book-to-market portfolios, the five-factor model yields a GRS statistic of 1.121 ($p=0.318$) and a mean absolute alpha of 10.05 bp per month. The published values are 1.37 ($p=0.11$) and 11 bp. Despite the difference in the test statistics, both samples yield the same decision at the 5% level.
+
+The full Table 4 exercise covers 72 combinations of region, portfolio sort and model specification. The comparison below focuses on the Japanese 5 × 5 sorts used in the later-sample analysis.
+
+| Japanese portfolios | Model | Published GRS | Replication GRS | Published mean absolute alpha (bp/month) | Replication mean absolute alpha (bp/month) |
+|---|---|---:|---:|---:|---:|
+| Size–book-to-market | 3 factors | 1.40 | 1.119 | 11 | 10.49 |
+| Size–book-to-market | 4 factors | 1.35 | 1.124 | 10 | 9.83 |
+| Size–book-to-market | 5 factors | 1.37 | 1.121 | 11 | 10.05 |
+| Size–profitability | 3 factors | 1.23 | 1.300 | 13 | 11.66 |
+| Size–profitability | 4 factors | 1.11 | 1.100 | 10 | 9.18 |
+| Size–profitability | 5 factors | 1.20 | 1.179 | 10 | 9.54 |
+| Size–investment | 3 factors | 0.76 | 0.882 | 10 | 9.91 |
+| Size–investment | 4 factors | 0.82 | 0.980 | 8 | 8.80 |
+| Size–investment | 5 factors | 0.82 | 0.986 | 8 | 8.87 |
+
+The published European size–profitability results show a larger role for RMW. Mean absolute alpha declines from 20 bp under the three-factor model to 10 bp when RMW is included, then rises to 11 bp when CMA is added. This comparison illustrates why I examine the incremental contribution of each factor within a sort.
+
+### 5.6 Portfolio pricing errors (Tables 5–10)
+
+The individual intercepts in Tables 5–10 show which portfolios drive the summary results for North America and Europe. I followed the paper’s ordering by sort and size. The replication uses 306 months for Tables 5–7 and 304 months through October 2015 for Tables 8–10. The October cutoff follows the published captions for Tables 8–10. The paper reports a December 2015 endpoint for Table 4 and Appendix Tables A1–A2, including for the corresponding portfolio sorts.
+
+| Original table | Portfolio sort | What the intercepts help diagnose |
+|---|---|---|
+| 5 | Size and book-to-market | Whether pricing errors are concentrated among growth or value stocks in particular size groups |
+| 6 | Size and operating profitability | Whether the profitability gradient in the three-factor errors diminishes once RMW enters the model |
+| 7 | Size and investment | Whether portfolios in the highest investment quintile continue to earn less than the model implies |
+| 8 | Size, book-to-market and profitability | Whether pricing improves for stocks that combine low profitability with growth characteristics |
+| 9 | Size, book-to-market and investment | Whether the investment-related pricing errors vary within growth and value groups |
+| 10 | Size, profitability and investment | Whether the five-factor model captures the low returns of portfolios combining weak profitability and aggressive investment |
+
+For the small North American stocks in the lowest book-to-market group, the replicated alpha falls in magnitude from −47.45 bp per month under the three-factor model to −23.31 bp under the five-factor model (Table 5). The t-statistic moves from −3.20 to −1.71. The replicated three-factor estimate is more negative than the published −34 bp. Part of the discrepancy is already visible before estimation. Mean excess return for this portfolio is 0.235% per month in my inputs, compared with 0.43% in the published Table 2, a difference of 19.5 bp. A regression intercept also depends on the factor means and estimated exposures, so the difference in raw returns does not translate one-for-one into the difference in alpha. The comparison identifies a difference in the portfolio return series. The source of that difference remains open.
+
+A similar reduction occurs for small European stocks with low book-to-market and low profitability (Table 8). The replicated intercept moves from −94.43 to −33.09 bp per month, compared with a published change from −99 to −29 bp. Its t-statistic moves from −5.60 to −2.12, so the five-factor error remains individually distinguishable from zero at the conventional 5% level.
+
+```{r}
+#| label: portfolio-intercept-tables
+#| echo: false
+#| results: asis
+
+sort_labels <- c("Size and book-to-market", "Size and profitability",
+                 "Size and investment", "Size, book-to-market and profitability",
+                 "Size, book-to-market and investment",
+                 "Size, profitability and investment")
+for (table_number in 5:10) {
+  comparison_file <- "tables_8_to_10_published_vs_replication.csv"
+  has_comparison <- table_number >= 8L && file.exists(comparison_file)
+  file <- if (has_comparison) comparison_file else "tables_5_to_10_portfolio_alphas.csv"
+  caption <- paste0("Table ", table_number, ". ", sort_labels[table_number - 4L],
+                    if (has_comparison) " (published and replicated)" else " (replication)")
+  show_csv(file, caption, function(tab) tab[tab$Table == table_number, , drop = FALSE])
+}
+```
+
+### 5.7 Factor exposures (Appendix Tables A1 and A2)
+
+Appendix Table A1 reports five-factor HML, RMW and CMA loadings for the 5 × 5 sorts. Table A2 reports the corresponding estimates for the 2 × 4 × 4 sorts. A negative exposure to a factor with a positive average return can lower the predicted return and bring a negative intercept toward zero. Adding factors also changes the estimated loadings on the original regressors. The reported exposures help interpret the pricing changes, and a full decomposition would account for the change in each loading.
+
+```{r}
+#| label: appendix-factor-loadings
+#| echo: false
+#| results: asis
+
+for (table_id in c("A1", "A2")) {
+  show_csv("appendix_a1_a2_factor_loadings.csv",
+           paste0("Appendix Table ", table_id, ". Five-factor loadings and t-statistics"),
+           function(tab) tab[toupper(trimws(as.character(tab$Table))) == table_id, , drop = FALSE])
+}
+```
+
+## 6. Extension: Japanese portfolios after 2015
+
+To examine whether the Japanese results persist beyond the original sample, I re-estimated the three specifications for the same three 5 × 5 sorts using the 130 months from January 2016 through October 2026. I compare each specification within the same set of portfolios and period.
+
+| Japanese portfolio sort | 1990–2015: 3 factors | 4 factors | 5 factors | 2016–2026: 3 factors | 4 factors | 5 factors |
+|---|---:|---:|---:|---:|---:|---:|
+| Size–book-to-market | 10.49 | 9.83 | 10.05 | 9.86 | 9.99 | 9.38 |
+| Size–profitability | 11.66 | 9.18 | 9.54 | 11.13 | 10.50 | 10.70 |
+| Size–investment | 9.91 | 8.80 | 8.87 | 8.65 | 8.98 | 7.95 |
+
+*Entries are mean absolute alphas in basis points per month. The four-factor model adds RMW to the three-factor benchmark.*
+
+The five-factor model reduces mean absolute alpha relative to the three-factor benchmark in each sort in both periods. The largest original-period reduction occurs in the size–profitability sort, from 11.66 to 9.54 bp per month. After 2015 the reduction for that sort is smaller, from 11.13 to 10.70 bp. The size–investment sort has the largest reduction in the later period, from 8.65 to 7.95 bp. For size–profitability, the four-factor model yields smaller average errors than the five-factor model in both periods.
+
+The GRS tests fail to reject zero intercepts for all three Japanese specifications across the 5 × 5 sorts in both periods. For size–book-to-market, the five-factor p-value rises from 0.318 to 0.896. The shorter later sample can affect the test’s power, so I put more weight on the within-period comparison of pricing errors when assessing whether the gains persist.
+
+| Japanese portfolio sort, 2016–2026 | 3 factors | 4 factors | 5 factors |
+|---|---:|---:|---:|
+| Size–book-to-market | 0.8886 | 0.8771 | 0.8962 |
+| Size–profitability | 0.3105 | 0.2167 | 0.2182 |
+| Size–investment | 0.8143 | 0.7929 | 0.8112 |
+
+*Entries are GRS p-values for the joint test of zero intercepts.*
+
+## 7. Interpretation and limitations
+
+The numerical comparisons depend on the public data and the estimation window. The analysis starts from published factor and portfolio returns, and some portfolio files contain missing observations. A complete-case restriction applied to a portfolio set can remove months that an individual regression could otherwise use. These features provide several plausible sources of discrepancies with the original estimates, and the comparisons do not identify the contribution of each.
+
+The global results also differ in the strength of the inference they support. The GRS test rejects the joint restriction for the 20 regional factors. The individual portfolio regressions document the direction and economic magnitude of the errors across potentially overlapping portfolios. Both results identify limitations of this global benchmark. Assessing whether incomplete market integration accounts for the errors would require additional evidence.
+
+## 8. Conclusion
+
+Using the original sample window, I recover the direction of the global pricing errors reported by Fama and French. The developed-market factors imply average returns above those observed for Japanese portfolios and below those observed for nearly all North American portfolios. With Japanese factors, the three-factor benchmark already yields relatively small average pricing errors across the Japanese 5 × 5 sorts.
+
+The later Japanese sample helps put the incremental improvement in perspective. Five factors reduce average absolute errors relative to three across the same three sorts, but the size of the improvement depends on the sort. For size–profitability, the model that adds RMW alone performs best on this measure in both windows. The distinction matters for an investor choosing a benchmark: the geographic scope of the factors has clear implications for the Japanese estimates, while the benefit of the fifth factor is more sensitive to which portfolios are being priced.
+
+## References
+
+Fama, E. F., & French, K. R. (2017). International tests of a five-factor asset pricing model. *Journal of Financial Economics, 123*(3), 441–463. https://doi.org/10.1016/j.jfineco.2016.11.004
+
+French, K. R. *Data Library*. Dartmouth College. https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+
+Gibbons, M. R., Ross, S. A., & Shanken, J. (1989). A test of the efficiency of a given portfolio. *Econometrica, 57*(5), 1121–1152. https://doi.org/10.2307/1913625
+
+## Appendix: Reproducing the analysis
+
+The R scripts prepare the monthly files and generate the regional estimates and comparisons. The Python script `20_global_portfolio_tests.py` estimates regressions with Developed factors and summarizes the intercepts by region. The files `tables_5_to_10_portfolio_alphas.csv` and `appendix_a1_a2_factor_loadings.csv` contain the corresponding portfolio-level estimates.
