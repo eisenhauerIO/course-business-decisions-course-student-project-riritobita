@@ -145,6 +145,8 @@ caption = "Mean absolute alpha for Japanese portfolios, July 1990–December 201
 )
 ```
 
+Across the three Japanese portfolio sorts, mean absolute alpha ranges from 65.92 to 68.22 bp per month with Developed factors, compared with 8.87 to 10.05 bp per month with Japanese factors.
+
 ### 5.3 Descriptive evidence on regional returns (Tables 1 and 2)
 
 Table 1 provides context for the differences in global pricing errors. Panel A summarizes the full regional factors, Panel B reports characteristic spreads separately for small and big stocks, and Panel C reports cross-region correlations. In the published sample, the market excess return averages 0.01% per month in Japan and 0.62% in North America. How much of that difference appears in the regression intercept depends on the estimated exposures to all five global factors and their sample means.
@@ -210,7 +212,7 @@ The individual intercepts in Tables 5–10 show which portfolios drive the summa
 
 For the small North American stocks in the lowest book-to-market group, the replicated alpha falls in magnitude from −47.45 bp per month under the three-factor model to −23.31 bp under the five-factor model (Table 5). The t-statistic moves from −3.20 to −1.71. The replicated three-factor estimate is more negative than the published −34 bp. Part of the discrepancy is already visible before estimation. Mean excess return for this portfolio is 0.235% per month in my inputs, compared with 0.43% in the published Table 2, a difference of 19.5 bp. A regression intercept also depends on the factor means and estimated exposures, so the difference in raw returns does not translate one-for-one into the difference in alpha. The comparison identifies a difference in the portfolio return series. The source of that difference remains open.
 
-A similar reduction occurs for small European stocks with low book-to-market and low profitability (Table 8). The replicated intercept moves from −94.43 to −33.09 bp per month, compared with a published change from −99 to −29 bp. Its t-statistic moves from −5.60 to −2.12, so the five-factor error remains individually distinguishable from zero at the conventional 5% level.
+A similar reduction occurs for small European stocks with low book-to-market and low profitability (Table 8). The replicated intercept moves from −94.43 to −33.09 bp per month, compared with a published change from −99 to −37 bp. Its t-statistic moves from −5.60 to −2.12, so the five-factor error remains individually distinguishable from zero at the conventional 5% level.
 
 ```{r}
 #| label: portfolio-intercept-tables
